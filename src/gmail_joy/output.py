@@ -7,8 +7,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Literal
 
-from jev_gmail_labeler import files
-from jev_gmail_labeler.models import PipelineResult, PipelineStatus
+from gmail_joy import files
+from gmail_joy.models import PipelineResult, PipelineStatus
 
 CSV_COLUMNS = [
     'processed_at',

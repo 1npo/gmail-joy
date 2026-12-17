@@ -1,5 +1,5 @@
 [project]
-name = "jev-gmail-labeler"
+name = "gmail-joy"
 dynamic = ["version"]
 description = "Label Gmail messages in real time with Jev"
 readme = "README.md"
@@ -21,17 +21,17 @@ dependencies = [
 ]
 
 [project.scripts]
-jev-gmail-labeler = "jev_gmail_labeler.cli:main"
+gmail-joy = "gmail_joy.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/jev_gmail_labeler/_version.py"
+path = "src/gmail_joy/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/jev_gmail_labeler"]
+packages = ["src/gmail_joy"]
 
 [tool.hatch.metadata]
 allow-direct-references = true
@@ -64,10 +64,10 @@ docstring-code-line-length = 70
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --import-mode=importlib --disable-socket --cov=jev_gmail_labeler --cov-report=term-missing"
+addopts = "-ra --import-mode=importlib --disable-socket --cov=gmail_joy --cov-report=term-missing"
 
 [tool.coverage.run]
-source = ["jev_gmail_labeler"]
+source = ["gmail_joy"]
 branch = true
 
 [tool.coverage.report]

@@ -2,8 +2,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jev_gmail_labeler import app
-from jev_gmail_labeler.errors import ConfigError
+from gmail_joy import app
+from gmail_joy.errors import ConfigError
 
 
 @pytest.fixture

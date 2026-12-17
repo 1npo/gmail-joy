@@ -15,14 +15,14 @@
 #   --dry-run    classify one batch of each kind without applying labels, then stop
 #   --batch N    emails per pass, 1-1000 (default 500)
 #   --criteria-file PATH
-#                default ~/.config/jev-gmail-labeler/criteria.json
-# Extra environment: JEV_LABELER_BIN overrides the command (default jev-gmail-labeler).
+#                default ~/.config/gmail-joy/criteria.json
+# Extra environment: GMAIL_JOY_BIN overrides the command (default gmail-joy).
 set -euo pipefail
 
 batch=500
 dry_run=0
-criteria="$HOME/.config/jev-gmail-labeler/criteria.json"
-bin="${JEV_LABELER_BIN:-jev-gmail-labeler}"
+criteria="$HOME/.config/gmail-joy/criteria.json"
+bin="${GMAIL_JOY_BIN:-gmail-joy}"
 
 while (($#)); do
   case "$1" in

@@ -13,23 +13,23 @@ from typing import Any, Literal
 
 from tabulate import tabulate
 
-from jev_gmail_labeler import __version__
-from jev_gmail_labeler.app import build_gmail, build_pipeline, build_service
-from jev_gmail_labeler.config import (
+from gmail_joy import __version__
+from gmail_joy.app import build_gmail, build_pipeline, build_service
+from gmail_joy.config import (
     LOG_LEVELS,
     AppConfig,
     load_config,
     redacted_dict,
     require,
 )
-from jev_gmail_labeler.criteria import EXAMPLE_CRITERIA, load_criteria
-from jev_gmail_labeler.errors import AuthError, ConfigError
-from jev_gmail_labeler.google_api.auth import run_consent_flow
-from jev_gmail_labeler.logging_setup import configure_logging
-from jev_gmail_labeler.models import PipelineResult, PipelineStatus
-from jev_gmail_labeler.output import results_to_json, summary_line, write_results
-from jev_gmail_labeler.service import renew_watch
-from jev_gmail_labeler.state import StateStore
+from gmail_joy.criteria import EXAMPLE_CRITERIA, load_criteria
+from gmail_joy.errors import AuthError, ConfigError
+from gmail_joy.google_api.auth import run_consent_flow
+from gmail_joy.logging_setup import configure_logging
+from gmail_joy.models import PipelineResult, PipelineStatus
+from gmail_joy.output import results_to_json, summary_line, write_results
+from gmail_joy.service import renew_watch
+from gmail_joy.state import StateStore
 
 log = logging.getLogger(__name__)
 
@@ -105,7 +105,7 @@ def _topic_flag(parser: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser for every command."""
     parser = argparse.ArgumentParser(
-        prog='jev-gmail-labeler', description='Label Gmail messages with Jev.'
+        prog='gmail-joy', description='Label Gmail messages with Jev.'
     )
     parser.add_argument('--version', action='version', version=__version__)
     sub = parser.add_subparsers(dest='command', required=True, metavar='COMMAND')
@@ -359,7 +359,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if str(e).startswith('TypeSafe'):
             log.error('%s', e)
         else:
-            log.error('Authorization failed: %s. Run `jev-gmail-labeler auth`', e)
+            log.error('Authorization failed: %s. Run `gmail-joy auth`', e)
         return EXIT_AUTH
     except KeyboardInterrupt:
         return EXIT_INTERRUPTED

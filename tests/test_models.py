@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from jev_gmail_labeler.models import (
+from gmail_joy.models import (
     AnonymizedEmail,
     ClassificationResult,
     DecisionReason,

@@ -5,23 +5,23 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jev_gmail_labeler import service as service_module
-from jev_gmail_labeler.errors import (
+from gmail_joy import service as service_module
+from gmail_joy.errors import (
     AuthError,
     GmailError,
     HistoryExpiredError,
     PubSubError,
 )
-from jev_gmail_labeler.google_api.gmail import HistoryPage, Profile, WatchResponse
-from jev_gmail_labeler.google_api.pubsub import PubSubPuller, PulledMessage
-from jev_gmail_labeler.models import (
+from gmail_joy.google_api.gmail import HistoryPage, Profile, WatchResponse
+from gmail_joy.google_api.pubsub import PubSubPuller, PulledMessage
+from gmail_joy.models import (
     DecisionReason,
     LabelDecision,
     PipelineResult,
     PipelineStatus,
 )
-from jev_gmail_labeler.pipeline import Pipeline
-from jev_gmail_labeler.service import (
+from gmail_joy.pipeline import Pipeline
+from gmail_joy.service import (
     PRUNE_AFTER_SECONDS,
     LabelerService,
     renew_watch,

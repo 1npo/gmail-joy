@@ -3,7 +3,7 @@ import logging
 
 import pytest
 
-from jev_gmail_labeler import logging_setup as ls
+from gmail_joy import logging_setup as ls
 
 
 @pytest.fixture(autouse=True)

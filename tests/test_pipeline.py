@@ -4,20 +4,20 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jev_gmail_labeler.errors import (
+from gmail_joy.errors import (
     AuthError,
     ClassificationError,
     ConfigError,
     GmailError,
     MessageNotFoundError,
 )
-from jev_gmail_labeler.models import (
+from gmail_joy.models import (
     DecisionReason,
     PipelineStatus,
     SkipReason,
 )
-from jev_gmail_labeler.pipeline import Pipeline, decide
-from jev_gmail_labeler.typesafe_api.classifier import JevClassifier
+from gmail_joy.pipeline import Pipeline, decide
+from gmail_joy.typesafe_api.classifier import JevClassifier
 
 NOW = datetime(2026, 10, 3, 12, 0, tzinfo=UTC)
 
@@ -61,7 +61,7 @@ def test_decide_matched_with_null_label(make_classification, criteria):
 
 
 def test_decide_no_match_uses_no_match_label(make_classification, criteria_data):
-    from jev_gmail_labeler.criteria import parse_criteria
+    from gmail_joy.criteria import parse_criteria
 
     criteria_data['no_match_label'] = 'Other'
     c = parse_criteria(criteria_data)
@@ -256,7 +256,7 @@ def test_error_in_modify_step(pipeline, gmail_client):
 
 
 def test_error_in_decide_step(pipeline, monkeypatch):
-    from jev_gmail_labeler import pipeline as pl
+    from gmail_joy import pipeline as pl
 
     monkeypatch.setattr(pl, 'decide', MagicMock(side_effect=ValueError('bad')))
     r = pipeline.process('m1', apply=True)
@@ -328,7 +328,7 @@ def test_close_and_context_manager(pipeline, classifier):
 
 
 def test_logs_one_info_line_and_subject_only_at_debug(pipeline, caplog):
-    with caplog.at_level(logging.DEBUG, logger='jev_gmail_labeler.pipeline'):
+    with caplog.at_level(logging.DEBUG, logger='gmail_joy.pipeline'):
         pipeline.process('m1', apply=True)
     info = [r for r in caplog.records if r.levelno == logging.INFO]
     debug = [r for r in caplog.records if r.levelno == logging.DEBUG]
@@ -341,7 +341,7 @@ def test_logs_one_info_line_and_subject_only_at_debug(pipeline, caplog):
 
 def test_log_line_without_classification(pipeline, gmail_client, caplog):
     gmail_client.get_message.side_effect = MessageNotFoundError('gone')
-    with caplog.at_level(logging.INFO, logger='jev_gmail_labeler.pipeline'):
+    with caplog.at_level(logging.INFO, logger='gmail_joy.pipeline'):
         pipeline.process('m1', apply=True)
     assert caplog.records[0].getMessage() == 'm1 skipped category=- label=- confidence=-'
 
@@ -350,7 +350,7 @@ def test_log_line_with_decision_but_no_label(
     pipeline, classifier, make_classification, caplog
 ):
     classifier.classify.return_value = make_classification('personal', 0.9)
-    with caplog.at_level(logging.INFO, logger='jev_gmail_labeler.pipeline'):
+    with caplog.at_level(logging.INFO, logger='gmail_joy.pipeline'):
         pipeline.process('m1', apply=True)
     assert caplog.records[0].getMessage() == (
         'm1 no_label category=personal label=- confidence=0.90'

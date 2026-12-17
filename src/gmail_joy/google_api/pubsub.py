@@ -10,7 +10,7 @@ from google.api_core import exceptions as gexc
 from google.auth.exceptions import RefreshError, TransportError
 from google.cloud import pubsub_v1
 
-from jev_gmail_labeler.errors import AuthError, ConfigError, PubSubError
+from gmail_joy.errors import AuthError, ConfigError, PubSubError
 
 log = logging.getLogger(__name__)
 

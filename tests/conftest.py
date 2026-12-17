@@ -17,14 +17,14 @@ import httplib2
 import pytest
 from googleapiclient.errors import HttpError
 
-from jev_gmail_labeler.anonymize import Anonymizer
-from jev_gmail_labeler.config import AppConfig
-from jev_gmail_labeler.criteria import parse_criteria
-from jev_gmail_labeler.google_api.gmail import GmailClient
-from jev_gmail_labeler.google_api.labels import LabelManager
-from jev_gmail_labeler.google_api.pubsub import PulledMessage
-from jev_gmail_labeler.models import AnonymizedEmail, ClassificationResult, EmailMessage
-from jev_gmail_labeler.state import StateStore
+from gmail_joy.anonymize import Anonymizer
+from gmail_joy.config import AppConfig
+from gmail_joy.criteria import parse_criteria
+from gmail_joy.google_api.gmail import GmailClient
+from gmail_joy.google_api.labels import LabelManager
+from gmail_joy.google_api.pubsub import PulledMessage
+from gmail_joy.models import AnonymizedEmail, ClassificationResult, EmailMessage
+from gmail_joy.state import StateStore
 
 
 class DiskIOBlocked(AssertionError):
@@ -54,7 +54,7 @@ def _block_disk_io(monkeypatch):
         if not any(c in mode for c in 'wax+') and path.startswith(roots):
             return real_open(file, mode, *args, **kwargs)
         raise DiskIOBlocked(
-            f'test tried to open {file!r} (mode {mode!r}); mock jev_gmail_labeler.files'
+            f'test tried to open {file!r} (mode {mode!r}); mock gmail_joy.files'
         )
 
     def blocked(*a, **k):

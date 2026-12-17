@@ -7,9 +7,9 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-from jev_gmail_labeler import files
-from jev_gmail_labeler.errors import AuthError, ConfigError
-from jev_gmail_labeler.logging_setup import register_secret
+from gmail_joy import files
+from gmail_joy.errors import AuthError, ConfigError
+from gmail_joy.logging_setup import register_secret
 
 SCOPES = (
     'https://www.googleapis.com/auth/gmail.modify',

@@ -7,12 +7,12 @@ from unittest.mock import MagicMock
 import pytest
 from google.auth.exceptions import RefreshError, TransportError
 
-from jev_gmail_labeler import __version__, cli
-from jev_gmail_labeler import config as config_module
-from jev_gmail_labeler.criteria import EXAMPLE_CRITERIA, parse_criteria
-from jev_gmail_labeler.errors import AuthError, ConfigError, CriteriaError, GmailError
-from jev_gmail_labeler.google_api import auth
-from jev_gmail_labeler.models import PipelineResult, PipelineStatus
+from gmail_joy import __version__, cli
+from gmail_joy import config as config_module
+from gmail_joy.criteria import EXAMPLE_CRITERIA, parse_criteria
+from gmail_joy.errors import AuthError, ConfigError, CriteriaError, GmailError
+from gmail_joy.google_api import auth
+from gmail_joy.models import PipelineResult, PipelineStatus
 
 
 def make_result(mid='m1', status=PipelineStatus.WOULD_LABEL):
@@ -39,7 +39,7 @@ def _isolated(monkeypatch):
     """Keep pytest's log handlers, ignore the real env, and never read a config file."""
     monkeypatch.setattr(cli, 'configure_logging', MagicMock())
     for key in list(os.environ):
-        if key.startswith('JEV_LABELER_') or key == 'TYPESAFE_API_KEY':
+        if key.startswith('GMAIL_JOY_') or key == 'TYPESAFE_API_KEY':
             monkeypatch.delenv(key)
     monkeypatch.setattr(config_module.files, 'read_json', MagicMock(return_value={}))
     real_load = cli.load_config
@@ -430,7 +430,7 @@ def test_config_error_exits_2(caplog):
         (
             AuthError('No token at x'),
             3,
-            'Authorization failed: No token at x. Run `jev-gmail-labeler auth`',
+            'Authorization failed: No token at x. Run `gmail-joy auth`',
         ),
         (AuthError('TypeSafe API key was rejected'), 3, 'TypeSafe API key was rejected'),
         (
@@ -450,7 +450,7 @@ def test_exit_codes(monkeypatch, caplog, exc, code, text):
     if code == 3 and text.startswith('TypeSafe'):
         assert 'Authorization failed' not in caplog.text
     if code == 5:
-        assert 'jev-gmail-labeler auth' not in caplog.text
+        assert 'gmail-joy auth' not in caplog.text
 
 
 @pytest.mark.parametrize(

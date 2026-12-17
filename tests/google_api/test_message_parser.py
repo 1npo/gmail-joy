@@ -1,6 +1,6 @@
 import base64
 
-from jev_gmail_labeler.google_api import message_parser as mp
+from gmail_joy.google_api import message_parser as mp
 
 
 def b64(text: str, charset='utf-8') -> str:

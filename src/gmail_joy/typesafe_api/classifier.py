@@ -18,10 +18,10 @@ from typesafe_sdk import (
     TypeSafeUnprocessableEntityError,
 )
 
-from jev_gmail_labeler.criteria import Criteria
-from jev_gmail_labeler.errors import AuthError, ClassificationError, LabelerError
-from jev_gmail_labeler.logging_setup import register_secret
-from jev_gmail_labeler.models import AnonymizedEmail, ClassificationResult
+from gmail_joy.criteria import Criteria
+from gmail_joy.errors import AuthError, ClassificationError, LabelerError
+from gmail_joy.logging_setup import register_secret
+from gmail_joy.models import AnonymizedEmail, ClassificationResult
 
 QUESTION_ID = 'category'
 USD_PER_INPUT_TOKEN = 0.042 / 1_000_000

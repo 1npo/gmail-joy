@@ -18,10 +18,10 @@ from typesafe_sdk import (
     TypeSafeUnprocessableEntityError,
 )
 
-from jev_gmail_labeler import logging_setup
-from jev_gmail_labeler.errors import AuthError, ClassificationError
-from jev_gmail_labeler.typesafe_api import classifier as clf
-from jev_gmail_labeler.typesafe_api.classifier import JevClassifier
+from gmail_joy import logging_setup
+from gmail_joy.errors import AuthError, ClassificationError
+from gmail_joy.typesafe_api import classifier as clf
+from gmail_joy.typesafe_api.classifier import JevClassifier
 
 
 @pytest.fixture(autouse=True)
