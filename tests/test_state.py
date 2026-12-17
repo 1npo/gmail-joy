@@ -2,8 +2,8 @@ import sqlite3
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from jev_gmail_labeler import state as state_module
-from jev_gmail_labeler.state import MessageRecord, StateStore
+from gmail_joy import state as state_module
+from gmail_joy.state import MessageRecord, StateStore
 
 
 def test_schema_created(memory_state):

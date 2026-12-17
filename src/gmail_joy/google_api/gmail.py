@@ -9,15 +9,15 @@ from google.auth.exceptions import RefreshError, TransportError
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
-from jev_gmail_labeler.errors import (
+from gmail_joy.errors import (
     AuthError,
     GmailError,
     HistoryExpiredError,
     MessageNotFoundError,
 )
-from jev_gmail_labeler.google_api.message_parser import parse_message
-from jev_gmail_labeler.google_api.quota import COSTS, QuotaLimiter
-from jev_gmail_labeler.models import EmailMessage
+from gmail_joy.google_api.message_parser import parse_message
+from gmail_joy.google_api.quota import COSTS, QuotaLimiter
+from gmail_joy.models import EmailMessage
 
 MAX_PAGE_SIZE = 500
 

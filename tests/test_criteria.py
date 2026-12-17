@@ -3,15 +3,15 @@ from pathlib import Path
 
 import pytest
 
-from jev_gmail_labeler import criteria as crit
-from jev_gmail_labeler.criteria import (
+from gmail_joy import criteria as crit
+from gmail_joy.criteria import (
     EXAMPLE_CRITERIA,
     NO_MATCH_DESCRIPTION,
     NO_MATCH_ID,
     load_criteria,
     parse_criteria,
 )
-from jev_gmail_labeler.errors import CriteriaError
+from gmail_joy.errors import CriteriaError
 
 
 def errors_of(data) -> list[str]:

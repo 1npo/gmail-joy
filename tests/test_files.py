@@ -4,7 +4,7 @@ from unittest.mock import MagicMock, mock_open
 
 import pytest
 
-from jev_gmail_labeler import files
+from gmail_joy import files
 
 
 def test_read_text(monkeypatch):

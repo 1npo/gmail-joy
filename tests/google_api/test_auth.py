@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 import pytest
 from google.auth.exceptions import RefreshError, TransportError
 
-from jev_gmail_labeler import logging_setup
-from jev_gmail_labeler.errors import AuthError, ConfigError
-from jev_gmail_labeler.google_api import auth
+from gmail_joy import logging_setup
+from gmail_joy.errors import AuthError, ConfigError
+from gmail_joy.google_api import auth
 
 TOKEN = Path('/cfg/token.json')
 

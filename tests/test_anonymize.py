@@ -5,8 +5,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jev_gmail_labeler.anonymize import Anonymizer
-from jev_gmail_labeler.errors import AnonymizationError, ConfigError
+from gmail_joy.anonymize import Anonymizer
+from gmail_joy.errors import AnonymizationError, ConfigError
 
 
 @pytest.fixture

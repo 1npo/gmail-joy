@@ -9,11 +9,11 @@ from typing import Any
 
 from platformdirs import user_config_path, user_state_path
 
-from jev_gmail_labeler import files
-from jev_gmail_labeler.errors import ConfigError
+from gmail_joy import files
+from gmail_joy.errors import ConfigError
 
-APP_NAME = 'jev-gmail-labeler'
-ENV_PREFIX = 'JEV_LABELER_'
+APP_NAME = 'gmail-joy'
+ENV_PREFIX = 'GMAIL_JOY_'
 LOG_LEVELS = ('DEBUG', 'INFO', 'WARNING', 'ERROR')
 TOPIC_RE = re.compile(r'^projects/[^/]+/topics/[^/]+$')
 SUBSCRIPTION_RE = re.compile(r'^projects/[^/]+/subscriptions/[^/]+$')

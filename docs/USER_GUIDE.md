@@ -1,6 +1,6 @@
 # User guide
 
-`jev-gmail-labeler` sorts your Gmail inbox into labels. It reads each new email, asks [Jev](ABOUT_JEV.md) (a fast text classifier from TypeSafe) which category fits best, and applies the matching Gmail label.
+`gmail-joy` sorts your Gmail inbox into labels. It reads each new email, asks [Jev](ABOUT_JEV.md) (a fast text classifier from TypeSafe) which category fits best, and applies the matching Gmail label.
 
 ## Contents
 
@@ -44,15 +44,15 @@ Two ways to run it:
 ## 3. Install
 
 ```
-uv tool install git+https://github.com/1npo/jev-gmail-labeler.git
+uv tool install git+https://github.com/1npo/gmail-joy.git
 ```
 
-This puts `jev-gmail-labeler` in `~/.local/bin`. About 33 MB of the download is the spaCy language model (spaCy is the language library that finds names in text).
+This puts `gmail-joy` in `~/.local/bin`. About 33 MB of the download is the spaCy language model (spaCy is the language library that finds names in text).
 
 Check it works:
 
 ```
-jev-gmail-labeler --version
+gmail-joy --version
 ```
 
 ### Use the larger language model
@@ -60,7 +60,7 @@ jev-gmail-labeler --version
 The default model is `en_core_web_md`. The larger `en_core_web_lg` finds names more reliably, but takes about 400 MB of disk and starts more slowly. To use it:
 
 ```
-uv tool install --with "en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl" git+https://github.com/1npo/jev-gmail-labeler.git
+uv tool install --with "en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl" git+https://github.com/1npo/gmail-joy.git
 ```
 
 Then set `"spacy_model": "en_core_web_lg"` in your config file (see [Configure](#5-configure)).
@@ -93,7 +93,7 @@ If you only plan to use `label` by hand, do 4.2, 4.3, 4.5, 4.6 and 4.10, skip bi
 
 | Thing | Value used in this guide |
 |---|---|
-| Project ID | `YOUR_PROJECT_ID` (you invent it in 4.3; for example `jev-labeler-nick42`) |
+| Project ID | `YOUR_PROJECT_ID` (you invent it in 4.3; for example `gmail-joy-nick42`) |
 | Topic ID | `gmail-labeler` |
 | Subscription ID | `gmail-labeler-sub` |
 
@@ -127,7 +127,7 @@ Everything lives in one project, so create a fresh one rather than reusing somet
 1. Go to [console.cloud.google.com](https://console.cloud.google.com/) and sign in. If this is your first visit, accept the terms of service. (If it offers a "free trial" with credit, you can take it, but it is not required.)
 2. Click the **project picker** at the top left of the page. It sits next to the "Google Cloud" logo and shows either a project name or "Select a project".
 3. In the dialog, click **New project**.
-4. **Project name:** `jev-gmail-labeler` (a display name, you can change it later).
+4. **Project name:** `gmail-joy` (a display name, you can change it later).
 5. **Project ID:** below the name, Google suggests an ID. Click **Edit** to change it if you like. The ID must be 6 to 30 characters of lowercase letters, digits and hyphens, start with a letter, and be unique across all of Google Cloud. **You cannot change it later.** Write it down; this is your `YOUR_PROJECT_ID`.
 6. Leave **Location / Organization** as "No organization" (normal for a personal account).
 7. Click **Create**. Wait for the bell icon notification to say the project was created, then use the project picker to **select** it. The project name must show at the top of the page before you continue.
@@ -135,7 +135,7 @@ Everything lives in one project, so create a fresh one rather than reusing somet
 **gcloud:**
 
 ```
-gcloud projects create YOUR_PROJECT_ID --name="jev-gmail-labeler"
+gcloud projects create YOUR_PROJECT_ID --name="gmail-joy"
 gcloud config set project YOUR_PROJECT_ID
 ```
 
@@ -149,12 +149,12 @@ Console:
 
 1. Open the menu (☰, top left), then **Billing**.
 2. If you have no billing account, click **Create account** (or **Link a billing account**) and follow the prompts: country, name, address and a payment card. Google may place a small temporary authorization hold on the card to verify it.
-3. Make sure the billing account is linked to your new project. Open **Billing → Account management** (or **Billing → My projects**) and check `jev-gmail-labeler` is listed. If it is not, click the three-dot menu next to it, choose **Change billing**, and pick your account.
+3. Make sure the billing account is linked to your new project. Open **Billing → Account management** (or **Billing → My projects**) and check `gmail-joy` is listed. If it is not, click the three-dot menu next to it, choose **Change billing**, and pick your account.
 
 **Add a budget alert** so a mistake can never surprise you:
 
 1. **Billing → Budgets & alerts → Create budget**.
-2. Name `jev-labeler`, scope: your project, amount: for example **$5** per month.
+2. Name `gmail-joy`, scope: your project, amount: for example **$5** per month.
 3. Keep the default alert thresholds (50%, 90%, 100%) and email notifications. Save.
 
 A budget only alerts you. It does not stop spending.
@@ -191,7 +191,7 @@ Before Google lets any app ask for permission, the project needs a consent scree
 The Console calls this area **Google Auth Platform**. Menu → **APIs & Services → OAuth consent screen** takes you to the same place. If you see a **Get started** button, click it; the first-time setup is a four-step wizard.
 
 1. **App information.**
-   - **App name:** `jev-gmail-labeler`.
+   - **App name:** `gmail-joy`.
    - **User support email:** choose your own address from the drop-down.
    - Click **Next**.
 2. **Audience.** Choose **External**. (Internal is only offered to Google Workspace organizations, and is not available on a personal `@gmail.com` account.) Click **Next**.
@@ -229,15 +229,15 @@ The OAuth client is the credential file that identifies the tool to Google.
 
 1. In Google Auth Platform, click **Clients** in the left menu, then **Create client**. (Older path: **APIs & Services → Credentials → Create credentials → OAuth client ID**.)
 2. **Application type:** choose **Desktop app**. This is important. The other types will not work, because the tool receives the login result on a temporary `localhost` address.
-3. **Name:** `jev-gmail-labeler` (a label for you only).
+3. **Name:** `gmail-joy` (a label for you only).
 4. Click **Create**.
 5. A dialog shows a client ID and client secret. Click **Download JSON**. (You can also download it later from the Clients list: click the client's name, then the download icon.)
 6. Move the file into place and lock down its permissions. The client secret is sensitive, so keep it out of git and chat. Adjust the first command if your download went elsewhere or the file is on another computer (use `scp` to copy it to the server):
 
    ```
-   mkdir -p ~/.config/jev-gmail-labeler
-   mv ~/Downloads/client_secret_*.json ~/.config/jev-gmail-labeler/credentials.json
-   chmod 600 ~/.config/jev-gmail-labeler/credentials.json
+   mkdir -p ~/.config/gmail-joy
+   mv ~/Downloads/client_secret_*.json ~/.config/gmail-joy/credentials.json
+   chmod 600 ~/.config/gmail-joy/credentials.json
    ```
 
 The file should be a small JSON document that starts with `{"installed":{"client_id": ...`. If it starts with `{"web":` you chose the wrong application type; delete that client and create a Desktop one.
@@ -336,7 +336,7 @@ While the app is in **Testing** status, Google expires your login token after 7 
 
 The first time you authorize (see [Authorize Gmail](#6-authorize-gmail)), Google shows **"Google hasn't verified this app"**. That is expected, since you wrote the app. Click **Advanced**, then **Go to *app name* (unsafe)**, tick the permission boxes on the next screen (all of them), and click **Continue**.
 
-If you authorized before publishing, or before adding the `pubsub` scope, delete the old token (`rm ~/.config/jev-gmail-labeler/token.json`) and authorize again.
+If you authorized before publishing, or before adding the `pubsub` scope, delete the old token (`rm ~/.config/gmail-joy/token.json`) and authorize again.
 
 ### 4.11 Check your setup
 
@@ -354,8 +354,8 @@ The subscription description should show `ackDeadlineSeconds: 300`, an empty `ex
 Then finish [Configure](#5-configure) and [Authorize Gmail](#6-authorize-gmail), and test end to end:
 
 ```
-jev-gmail-labeler watch start
-jev-gmail-labeler listen --dry-run
+gmail-joy watch start
+gmail-joy listen --dry-run
 ```
 
 Send yourself an email from another account. Within a few seconds the foreground `listen` should report it. If it does not, see the first row of [Troubleshooting](#11-troubleshooting).
@@ -365,12 +365,12 @@ Send yourself an email from another account. Within a few seconds the foreground
 Settings come from several places. Later ones win:
 
 1. Built-in defaults
-2. Environment variables named `JEV_LABELER_<KEY>` (for example `JEV_LABELER_JEV_MODEL`)
-3. The config file: `--config PATH`, or else `~/.config/jev-gmail-labeler/config.json` if it exists
+2. Environment variables named `GMAIL_JOY_<KEY>` (for example `GMAIL_JOY_JEV_MODEL`)
+3. The config file: `--config PATH`, or else `~/.config/gmail-joy/config.json` if it exists
 4. `--config-json '{"jev_model": "jev-1.13.0"}'`
 5. Individual command-line flags
 
-Create `~/.config/jev-gmail-labeler/config.json`. A minimal one for the service:
+Create `~/.config/gmail-joy/config.json`. A minimal one for the service:
 
 ```json
 {
@@ -405,18 +405,18 @@ The key is **not** a config setting, and is rejected if you put it in the config
 For the systemd service, put it in an `env` file that only you can read:
 
 ```
-echo 'TYPESAFE_API_KEY=your-key-here' > ~/.config/jev-gmail-labeler/env
-chmod 600 ~/.config/jev-gmail-labeler/env
+echo 'TYPESAFE_API_KEY=your-key-here' > ~/.config/gmail-joy/env
+chmod 600 ~/.config/gmail-joy/env
 ```
 
 ### Config reference
 
 | Key | Default | Meaning |
 |---|---|---|
-| `credentials_file` | `~/.config/jev-gmail-labeler/credentials.json` | OAuth client file from step 4.6 |
-| `token_file` | `~/.config/jev-gmail-labeler/token.json` | Where `auth` saves your login token |
-| `criteria_file` | `~/.config/jev-gmail-labeler/criteria.json` | Your categories and labels ([section 7](#7-write-your-email-criteria)) |
-| `state_db` | `~/.local/state/jev-gmail-labeler/state.sqlite3` | The service's memory (sync position, processed emails) |
+| `credentials_file` | `~/.config/gmail-joy/credentials.json` | OAuth client file from step 4.6 |
+| `token_file` | `~/.config/gmail-joy/token.json` | Where `auth` saves your login token |
+| `criteria_file` | `~/.config/gmail-joy/criteria.json` | Your categories and labels ([section 7](#7-write-your-email-criteria)) |
+| `state_db` | `~/.local/state/gmail-joy/state.sqlite3` | The service's memory (sync position, processed emails) |
 | `typesafe_api_key_file` | none | File holding the TypeSafe API key; if unset, `TYPESAFE_API_KEY` is used |
 | `jev_model` | `jev-latest` | Jev model name. `jev-latest` can change over time; see [Maintenance](#10-maintenance) |
 | `jev_timeout_seconds` | `10.0` | Time limit for one Jev request (above 0) |
@@ -438,7 +438,7 @@ The flag names are the key with dashes, for the settings that have one (for exam
 Check what the tool will use:
 
 ```
-jev-gmail-labeler config show
+gmail-joy config show
 ```
 
 This prints the resolved settings as JSON. The API key itself is never shown, only `"set"` or `"not set"`.
@@ -446,18 +446,18 @@ This prints the resolved settings as JSON. The API key itself is never shown, on
 ## 6. Authorize Gmail
 
 ```
-jev-gmail-labeler auth
+gmail-joy auth
 ```
 
-A browser window opens. Sign in, accept the scopes, and the tool saves a token to `~/.config/jev-gmail-labeler/token.json` (readable only by you) and prints `Saved token to <path>`.
+A browser window opens. Sign in, accept the scopes, and the tool saves a token to `~/.config/gmail-joy/token.json` (readable only by you) and prints `Saved token to <path>`.
 
 Options: `--port PORT` (local port for the redirect; default is any free port), `--no-browser` (print the URL instead of opening it), `--credentials-file PATH`, `--token-file PATH`.
 
 Authorize again whenever you change scopes, or after publishing the app. Delete the old token first:
 
 ```
-rm ~/.config/jev-gmail-labeler/token.json
-jev-gmail-labeler auth
+rm ~/.config/gmail-joy/token.json
+gmail-joy auth
 ```
 
 ### On a server with no browser
@@ -466,20 +466,20 @@ From your laptop, forward a port to the server, then authorize with that port:
 
 ```
 ssh -L 8765:localhost:8765 server
-jev-gmail-labeler auth --no-browser --port 8765
+gmail-joy auth --no-browser --port 8765
 ```
 
 Open the URL it prints in the browser on your laptop. When Google redirects to `localhost:8765`, the tunnel carries it back to the server.
 
 ## 7. Write your email criteria
 
-The criteria file tells the tool what categories exist and which Gmail label each one gets. The default path is `~/.config/jev-gmail-labeler/criteria.json`.
+The criteria file tells the tool what categories exist and which Gmail label each one gets. The default path is `~/.config/gmail-joy/criteria.json`.
 
 Print a starting point, then edit it:
 
 ```
-jev-gmail-labeler criteria example > ~/.config/jev-gmail-labeler/criteria.json
-jev-gmail-labeler criteria validate
+gmail-joy criteria example > ~/.config/gmail-joy/criteria.json
+gmail-joy criteria validate
 ```
 
 `validate` prints `OK: <n> categories` and one `<id> -> <label>` line per category, or lists every problem it finds (exit code 2). `criteria list` prints a JSON array with the `id`, Gmail `label` and `description` of each category. Add `--table` for a numbered table (`#`, `id`, `label`, `description`) instead.
@@ -487,7 +487,7 @@ jev-gmail-labeler criteria validate
 For a larger starting point, copy [`criteria.json`](criteria.json), a full set of 36 categories (orders, money, account security, jobs and more), then trim it to the categories you want:
 
 ```
-cp docs/criteria.json ~/.config/jev-gmail-labeler/criteria.json
+cp docs/criteria.json ~/.config/gmail-joy/criteria.json
 ```
 
 ### Example
@@ -542,7 +542,7 @@ Label rules: each label is 1 to 200 characters, has no `//`, and does not start 
 - Write descriptions that tell categories apart. When two categories get confused, use an object with `what` and `not_for` keys, as `magic_link` does above.
 - The order of categories can nudge Jev's answers. Try reordering and compare.
 - Start with a dry run on 20 or so emails ([next section](#8-run-it-manually)) and adjust before applying.
-- If the service is running, restart it after editing: `systemctl --user restart jev-gmail-labeler`.
+- If the service is running, restart it after editing: `systemctl --user restart gmail-joy`.
 
 ## 8. Run it manually
 
@@ -555,9 +555,9 @@ Choose emails with one of:
 - `--id ID`: one specific message ID; repeat for more. Cannot be combined with the others
 
 ```
-jev-gmail-labeler label --count 20
-jev-gmail-labeler label --query "from:shop.example newer_than:7d" --apply
-jev-gmail-labeler label --id 18c2f1a9b3d4e5f6 --id 18c2f1a9b3d4e5f7
+gmail-joy label --count 20
+gmail-joy label --query "from:shop.example newer_than:7d" --apply
+gmail-joy label --id 18c2f1a9b3d4e5f6 --id 18c2f1a9b3d4e5f7
 ```
 
 Other flags:
@@ -624,28 +624,28 @@ Jev charges about $0.042 per million input tokens, and output is free. A typical
 Before installing the unit, check that the setup works by running it in the foreground with `--dry-run` (classify, but never label):
 
 ```
-jev-gmail-labeler listen --dry-run
+gmail-joy listen --dry-run
 ```
 
-Stop it with Ctrl+C. Then install it as a systemd **user** unit. The unit file is at `docs/deploy/systemd/jev-gmail-labeler.service` in the repository:
+Stop it with Ctrl+C. Then install it as a systemd **user** unit. The unit file is at `docs/deploy/systemd/gmail-joy.service` in the repository:
 
 ```
 mkdir -p ~/.config/systemd/user
-curl -fsSL https://raw.githubusercontent.com/1npo/jev-gmail-labeler/main/docs/deploy/systemd/jev-gmail-labeler.service \
-  -o ~/.config/systemd/user/jev-gmail-labeler.service
+curl -fsSL https://raw.githubusercontent.com/1npo/gmail-joy/main/docs/deploy/systemd/gmail-joy.service \
+  -o ~/.config/systemd/user/gmail-joy.service
 systemctl --user daemon-reload
-systemctl --user enable --now jev-gmail-labeler
+systemctl --user enable --now gmail-joy
 loginctl enable-linger $USER
 ```
 
-`enable-linger` lets the service run when you are not logged in. The unit reads `TYPESAFE_API_KEY` from `~/.config/jev-gmail-labeler/env` and everything else from `config.json`. The service is not restarted after exit codes 2 or 3, because those need you to fix something (config, criteria or login). Look at the log to see what. Other failures, including exit 5 (a temporary problem such as the network being down), are restarted after 10 seconds.
+`enable-linger` lets the service run when you are not logged in. The unit reads `TYPESAFE_API_KEY` from `~/.config/gmail-joy/env` and everything else from `config.json`. The service is not restarted after exit codes 2 or 3, because those need you to fix something (config, criteria or login). Look at the log to see what. Other failures, including exit 5 (a temporary problem such as the network being down), are restarted after 10 seconds.
 
 At boot, the unit waits until `oauth2.googleapis.com` resolves before starting. User units cannot wait for `network-online.target`, so it polls DNS instead. Without this, a service that starts before the network is up fails its first token refresh.
 
 Follow the log:
 
 ```
-journalctl --user -u jev-gmail-labeler -f
+journalctl --user -u gmail-joy -f
 ```
 
 ### What the service does
@@ -655,36 +655,36 @@ journalctl --user -u jev-gmail-labeler -f
 - **Catch-up.** If the service was off for so long that Gmail no longer has that history, it looks at recent inbox mail (up to `catchup_max_messages`) and starts again from now.
 - **Quiet checks.** After `idle_resync_minutes` without notifications, it checks Gmail directly in case one was dropped.
 - **Retries.** If one email fails for a temporary reason (rate limit, network), it is retried later with growing delays, up to `max_attempts`. One bad email never stops the others.
-- **No double work.** Processed message IDs are kept in the state database, `~/.local/state/jev-gmail-labeler/state.sqlite3` by default. Entries older than 30 days are removed.
+- **No double work.** Processed message IDs are kept in the state database, `~/.local/state/gmail-joy/state.sqlite3` by default. Entries older than 30 days are removed.
 - **Shutdown.** `systemctl --user stop` lets the current email finish, then exits.
 
 ### Other watch commands
 
 ```
-jev-gmail-labeler watch start     # start or renew the watch now (needs pubsub_topic)
-jev-gmail-labeler watch status    # sync position, watch expiry, last sync (JSON)
-jev-gmail-labeler watch stop      # stop Gmail sending notifications
+gmail-joy watch start     # start or renew the watch now (needs pubsub_topic)
+gmail-joy watch status    # sync position, watch expiry, last sync (JSON)
+gmail-joy watch stop      # stop Gmail sending notifications
 ```
 
 ### Stop and upgrade
 
 ```
-systemctl --user stop jev-gmail-labeler
-jev-gmail-labeler watch stop
+systemctl --user stop gmail-joy
+gmail-joy watch stop
 ```
 
 To upgrade:
 
 ```
-uv tool upgrade jev-gmail-labeler
-systemctl --user restart jev-gmail-labeler
+uv tool upgrade gmail-joy
+systemctl --user restart gmail-joy
 ```
 
 ## 10. Maintenance
 
-- **Re-authorize.** Delete `token.json` and run `jev-gmail-labeler auth`. Then restart the service.
-- **Rotate the TypeSafe API key.** Edit `~/.config/jev-gmail-labeler/env` (or the key file) and restart the service.
-- **Reset state.** Stop the service, delete the state database, run `jev-gmail-labeler watch start`, and start the service again. It will begin from the present and not reprocess old mail.
+- **Re-authorize.** Delete `token.json` and run `gmail-joy auth`. Then restart the service.
+- **Rotate the TypeSafe API key.** Edit `~/.config/gmail-joy/env` (or the key file) and restart the service.
+- **Reset state.** Stop the service, delete the state database, run `gmail-joy watch start`, and start the service again. It will begin from the present and not reprocess old mail.
 - **Pin the Jev model.** `jev-latest` can change without notice. Once you are happy with your `min_confidence`, set `jev_model` to a specific version such as `jev-1.13.0` (the `model` field in `label` output shows the version in use).
 
 ## 11. Troubleshooting
@@ -693,24 +693,24 @@ systemctl --user restart jev-gmail-labeler
 |---|---|
 | No notifications arrive | `gmail-api-push@system.gserviceaccount.com` is missing the Publisher role **on the topic** ([4.8](#48-let-gmail-publish-to-the-topic)), or `pubsub_topic` does not match the topic you granted. Run `watch status` to see whether a watch is active |
 | `invalid_grant` about once a week | The OAuth app is still in Testing status, so the token expires after 7 days. Publish it ([4.10](#410-publish-the-app)), delete the token and run `auth` |
-| Log says `Authorization failed ... Run jev-gmail-labeler auth` (exit 3) | Token missing, revoked, or missing the `pubsub` scope. Delete `token.json` and run `auth` again |
+| Log says `Authorization failed ... Run gmail-joy auth` (exit 3) | Token missing, revoked, or missing the `pubsub` scope. Delete `token.json` and run `auth` again |
 | Log says `Authorization failed temporarily ... Will retry` (exit 5) | The token could not be refreshed because Google was unreachable (no network or DNS). The service restarts by itself; re-authorizing will not help |
 | Log says the TypeSafe API key was rejected (exit 3) | Wrong or revoked key. Check `TYPESAFE_API_KEY` or `typesafe_api_key_file` with `config show` |
 | Service stopped working after a month of idleness | The subscription was deleted. Recreate it with `--expiration-period=never` ([4.9](#49-create-the-subscription)) |
 | `Cannot read subscription ...` | Wrong `pubsub_subscription`, or the signed-in account lacks access to it |
-| `spaCy model 'en_core_web_md' is not installed` | Reinstall with `uv tool install --reinstall git+https://github.com/1npo/jev-gmail-labeler.git`. If you set `spacy_model` to another model, install it as shown in [section 3](#use-the-larger-language-model) |
+| `spaCy model 'en_core_web_md' is not installed` | Reinstall with `uv tool install --reinstall git+https://github.com/1npo/gmail-joy.git`. If you set `spacy_model` to another model, install it as shown in [section 3](#use-the-larger-language-model) |
 | Many `429` or rate-limit messages | Too many Gmail calls at once. Lower `gmail_quota_units_per_minute`; temporary errors are retried automatically |
-| A criteria error at start (exit 2) | Run `jev-gmail-labeler criteria validate` for the list of problems |
+| A criteria error at start (exit 2) | Run `gmail-joy criteria validate` for the list of problems |
 
 ## 12. Uninstall
 
 ```
-jev-gmail-labeler watch stop
-systemctl --user disable --now jev-gmail-labeler
-rm ~/.config/systemd/user/jev-gmail-labeler.service
+gmail-joy watch stop
+systemctl --user disable --now gmail-joy
+rm ~/.config/systemd/user/gmail-joy.service
 systemctl --user daemon-reload
-uv tool uninstall jev-gmail-labeler
-rm -r ~/.config/jev-gmail-labeler ~/.local/state/jev-gmail-labeler
+uv tool uninstall gmail-joy
+rm -r ~/.config/gmail-joy ~/.local/state/gmail-joy
 ```
 
 Then revoke access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). Optionally delete the Pub/Sub topic and subscription, or the whole Google Cloud project. Labels the tool created stay in Gmail until you delete them.

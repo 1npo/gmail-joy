@@ -5,8 +5,8 @@ import pytest
 from google.api_core import exceptions as gexc
 from google.auth.exceptions import RefreshError, TransportError
 
-from jev_gmail_labeler.errors import AuthError, ConfigError, PubSubError
-from jev_gmail_labeler.google_api.pubsub import (
+from gmail_joy.errors import AuthError, ConfigError, PubSubError
+from gmail_joy.google_api.pubsub import (
     Notification,
     PubSubPuller,
     PulledMessage,
@@ -53,9 +53,7 @@ def test_parse_invalid(data):
 
 def test_default_client_built(monkeypatch):
     sub = MagicMock()
-    monkeypatch.setattr(
-        'jev_gmail_labeler.google_api.pubsub.pubsub_v1.SubscriberClient', sub
-    )
+    monkeypatch.setattr('gmail_joy.google_api.pubsub.pubsub_v1.SubscriberClient', sub)
     PubSubPuller(SUB, credentials='creds')
     sub.assert_called_once_with(credentials='creds')
 

@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from jev_gmail_labeler import files
-from jev_gmail_labeler.errors import CriteriaError
+from gmail_joy import files
+from gmail_joy.errors import CriteriaError
 
 DEFAULT_INSTRUCTIONS = (
     'Which category best describes this email? Judge by its main purpose. '

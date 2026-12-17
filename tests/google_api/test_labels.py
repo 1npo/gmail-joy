@@ -2,9 +2,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from jev_gmail_labeler.errors import GmailError
-from jev_gmail_labeler.google_api.gmail import GmailClient, GmailLabel
-from jev_gmail_labeler.google_api.labels import LabelManager
+from gmail_joy.errors import GmailError
+from gmail_joy.google_api.gmail import GmailClient, GmailLabel
+from gmail_joy.google_api.labels import LabelManager
 
 
 def label(id, name):

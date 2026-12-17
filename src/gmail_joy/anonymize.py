@@ -2,8 +2,8 @@
 
 from typing import Any
 
-from jev_gmail_labeler.errors import AnonymizationError, ConfigError
-from jev_gmail_labeler.models import AnonymizedEmail, EmailMessage
+from gmail_joy.errors import AnonymizationError, ConfigError
+from gmail_joy.models import AnonymizedEmail, EmailMessage
 
 
 class Anonymizer:

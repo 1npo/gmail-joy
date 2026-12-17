@@ -11,7 +11,7 @@ from typing import Any
 
 from bs4 import BeautifulSoup
 
-from jev_gmail_labeler.models import EmailMessage
+from gmail_joy.models import EmailMessage
 
 _INVISIBLE = dict.fromkeys(map(ord, '​‌‍‎‏⁠﻿­͏'))
 _CHARSET_RE = re.compile(r'charset\s*=\s*["\']?([\w.:-]+)', re.IGNORECASE)

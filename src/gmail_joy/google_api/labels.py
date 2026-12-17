@@ -2,8 +2,8 @@
 
 from collections.abc import Iterable
 
-from jev_gmail_labeler.errors import GmailError
-from jev_gmail_labeler.google_api.gmail import GmailClient, GmailLabel
+from gmail_joy.errors import GmailError
+from gmail_joy.google_api.gmail import GmailClient, GmailLabel
 
 CONFLICT = 409
 

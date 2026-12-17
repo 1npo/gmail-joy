@@ -5,12 +5,12 @@ from collections.abc import Callable, Iterable, Iterator
 from datetime import UTC, datetime
 from types import TracebackType
 
-from jev_gmail_labeler.anonymize import Anonymizer
-from jev_gmail_labeler.criteria import NO_MATCH_ID, Criteria
-from jev_gmail_labeler.errors import AuthError, ConfigError, MessageNotFoundError
-from jev_gmail_labeler.google_api.gmail import GmailClient
-from jev_gmail_labeler.google_api.labels import LabelManager
-from jev_gmail_labeler.models import (
+from gmail_joy.anonymize import Anonymizer
+from gmail_joy.criteria import NO_MATCH_ID, Criteria
+from gmail_joy.errors import AuthError, ConfigError, MessageNotFoundError
+from gmail_joy.google_api.gmail import GmailClient
+from gmail_joy.google_api.labels import LabelManager
+from gmail_joy.models import (
     ClassificationResult,
     DecisionReason,
     EmailMessage,
@@ -19,7 +19,7 @@ from jev_gmail_labeler.models import (
     PipelineStatus,
     SkipReason,
 )
-from jev_gmail_labeler.typesafe_api.classifier import JevClassifier
+from gmail_joy.typesafe_api.classifier import JevClassifier
 
 log = logging.getLogger(__name__)
 

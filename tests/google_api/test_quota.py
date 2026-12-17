@@ -1,4 +1,4 @@
-from jev_gmail_labeler.google_api.quota import COSTS, QuotaLimiter
+from gmail_joy.google_api.quota import COSTS, QuotaLimiter
 
 
 def test_costs_table():

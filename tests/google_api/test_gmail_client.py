@@ -4,15 +4,15 @@ import httplib2
 import pytest
 from google.auth.exceptions import RefreshError, TransportError
 
-from jev_gmail_labeler.errors import (
+from gmail_joy.errors import (
     AuthError,
     GmailError,
     HistoryExpiredError,
     MessageNotFoundError,
 )
-from jev_gmail_labeler.google_api import gmail
-from jev_gmail_labeler.google_api.gmail import GmailClient, Profile
-from jev_gmail_labeler.google_api.quota import COSTS, QuotaLimiter
+from gmail_joy.google_api import gmail
+from gmail_joy.google_api.gmail import GmailClient, Profile
+from gmail_joy.google_api.quota import COSTS, QuotaLimiter
 
 
 @pytest.fixture

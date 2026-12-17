@@ -7,17 +7,17 @@ import time
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 
-from jev_gmail_labeler.config import AppConfig
-from jev_gmail_labeler.errors import GmailError, HistoryExpiredError, PubSubError
-from jev_gmail_labeler.google_api.gmail import GmailClient, Profile
-from jev_gmail_labeler.google_api.pubsub import (
+from gmail_joy.config import AppConfig
+from gmail_joy.errors import GmailError, HistoryExpiredError, PubSubError
+from gmail_joy.google_api.gmail import GmailClient, Profile
+from gmail_joy.google_api.pubsub import (
     PubSubPuller,
     PulledMessage,
     parse_notification,
 )
-from jev_gmail_labeler.models import PipelineStatus
-from jev_gmail_labeler.pipeline import Pipeline
-from jev_gmail_labeler.state import StateStore
+from gmail_joy.models import PipelineStatus
+from gmail_joy.pipeline import Pipeline
+from gmail_joy.state import StateStore
 
 log = logging.getLogger(__name__)
 

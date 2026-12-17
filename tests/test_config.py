@@ -3,11 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from jev_gmail_labeler import config as cfg
-from jev_gmail_labeler.errors import ConfigError
+from gmail_joy import config as cfg
+from gmail_joy.errors import ConfigError
 
-CONFIG_DIR = Path('/home/u/.config/jev-gmail-labeler')
-STATE_DIR = Path('/home/u/.local/state/jev-gmail-labeler')
+CONFIG_DIR = Path('/home/u/.config/gmail-joy')
+STATE_DIR = Path('/home/u/.local/state/gmail-joy')
 
 
 @pytest.fixture(autouse=True)
@@ -64,19 +64,19 @@ def test_defaults():
 
 def test_real_default_dirs_use_platformdirs(monkeypatch):
     monkeypatch.undo()
-    assert cfg.default_config_dir().name == 'jev-gmail-labeler'
-    assert cfg.default_state_dir().name == 'jev-gmail-labeler'
+    assert cfg.default_config_dir().name == 'gmail-joy'
+    assert cfg.default_state_dir().name == 'gmail-joy'
 
 
 def test_env_overrides_default():
-    c = load(environ={'JEV_LABELER_MAX_BODY_CHARS': '500', 'JEV_LABELER_JEV_MODEL': 'm1'})
+    c = load(environ={'GMAIL_JOY_MAX_BODY_CHARS': '500', 'GMAIL_JOY_JEV_MODEL': 'm1'})
     assert c.max_body_chars == 500
     assert c.jev_model == 'm1'
 
 
 def test_file_overrides_env(fake_files):
     fake_files[CONFIG_DIR / 'config.json'] = {'jev_model': 'from-file'}
-    c = load(environ={'JEV_LABELER_JEV_MODEL': 'from-env'})
+    c = load(environ={'GMAIL_JOY_JEV_MODEL': 'from-env'})
     assert c.jev_model == 'from-file'
     assert c.config_file == CONFIG_DIR / 'config.json'
 
@@ -199,22 +199,22 @@ def test_type_errors_collected():
 
 
 def test_env_type_errors_and_float_env():
-    with pytest.raises(ConfigError, match='JEV_LABELER_MAX_ATTEMPTS'):
-        load(environ={'JEV_LABELER_MAX_ATTEMPTS': 'x'})
-    c = load(environ={'JEV_LABELER_JEV_TIMEOUT_SECONDS': '2.5'})
+    with pytest.raises(ConfigError, match='GMAIL_JOY_MAX_ATTEMPTS'):
+        load(environ={'GMAIL_JOY_MAX_ATTEMPTS': 'x'})
+    c = load(environ={'GMAIL_JOY_JEV_TIMEOUT_SECONDS': '2.5'})
     assert c.jev_timeout_seconds == 2.5
 
 
 def test_env_null_for_nullable_and_not_nullable():
     c = load(
         config_json='{"pubsub_topic": "projects/p/topics/t"}',
-        environ={'JEV_LABELER_PUBSUB_TOPIC': 'null'},
+        environ={'GMAIL_JOY_PUBSUB_TOPIC': 'null'},
     )
     assert c.pubsub_topic == 'projects/p/topics/t'  # JSON layer wins over env
-    c = load(environ={'JEV_LABELER_PUBSUB_TOPIC': 'null'})
+    c = load(environ={'GMAIL_JOY_PUBSUB_TOPIC': 'null'})
     assert c.pubsub_topic is None
     with pytest.raises(ConfigError, match='must not be null'):
-        load(environ={'JEV_LABELER_JEV_MODEL': 'null'})
+        load(environ={'GMAIL_JOY_JEV_MODEL': 'null'})
 
 
 def test_json_null_unsets_nullable():
@@ -223,7 +223,7 @@ def test_json_null_unsets_nullable():
 
 
 def test_empty_env_value_ignored():
-    assert load(environ={'JEV_LABELER_JEV_MODEL': ''}).jev_model == 'jev-latest'
+    assert load(environ={'GMAIL_JOY_JEV_MODEL': ''}).jev_model == 'jev-latest'
 
 
 def test_int_valued_float_accepted():
@@ -238,7 +238,7 @@ def test_relative_paths_resolve_by_source(fake_files):
     assert c.token_file == Path('/etc/app/tok.json')
     c = load(cli={'token_file': 'tok.json'})
     assert c.token_file == Path('/cwd/tok.json')
-    c = load(environ={'JEV_LABELER_CRITERIA_FILE': 'c.json'})
+    c = load(environ={'GMAIL_JOY_CRITERIA_FILE': 'c.json'})
     assert c.criteria_file == Path('/cwd/c.json')
     c = load(config_json='{"state_db": "s.db"}')
     assert c.state_db == Path('/cwd/s.db')
@@ -262,7 +262,7 @@ def test_require_message():
         cfg.require(c, 'pubsub_topic', command='watch start')
     assert str(e.value) == (
         'pubsub_topic is required for `watch start`. Set it in the config file, '
-        'with --topic, or JEV_LABELER_PUBSUB_TOPIC.'
+        'with --topic, or GMAIL_JOY_PUBSUB_TOPIC.'
     )
 
 
@@ -276,7 +276,7 @@ def test_require_without_flag_and_satisfied():
 def test_require_key_without_flag(monkeypatch):
     c = load()
     monkeypatch.setitem(cfg._SCHEMA, 'pubsub_topic', ('str', True, None))
-    with pytest.raises(ConfigError, match='config file, or JEV_LABELER_PUBSUB_TOPIC'):
+    with pytest.raises(ConfigError, match='config file, or GMAIL_JOY_PUBSUB_TOPIC'):
         cfg.require(c, 'pubsub_topic', command='x')
 
 

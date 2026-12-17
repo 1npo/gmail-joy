@@ -2,18 +2,18 @@
 
 from collections.abc import Mapping
 
-from jev_gmail_labeler.anonymize import Anonymizer
-from jev_gmail_labeler.config import AppConfig, require, resolve_typesafe_api_key
-from jev_gmail_labeler.criteria import load_criteria
-from jev_gmail_labeler.google_api.auth import load_credentials
-from jev_gmail_labeler.google_api.gmail import GmailClient
-from jev_gmail_labeler.google_api.labels import LabelManager
-from jev_gmail_labeler.google_api.pubsub import PubSubPuller
-from jev_gmail_labeler.google_api.quota import QuotaLimiter
-from jev_gmail_labeler.pipeline import Pipeline
-from jev_gmail_labeler.service import LabelerService
-from jev_gmail_labeler.state import StateStore
-from jev_gmail_labeler.typesafe_api.classifier import JevClassifier
+from gmail_joy.anonymize import Anonymizer
+from gmail_joy.config import AppConfig, require, resolve_typesafe_api_key
+from gmail_joy.criteria import load_criteria
+from gmail_joy.google_api.auth import load_credentials
+from gmail_joy.google_api.gmail import GmailClient
+from gmail_joy.google_api.labels import LabelManager
+from gmail_joy.google_api.pubsub import PubSubPuller
+from gmail_joy.google_api.quota import QuotaLimiter
+from gmail_joy.pipeline import Pipeline
+from gmail_joy.service import LabelerService
+from gmail_joy.state import StateStore
+from gmail_joy.typesafe_api.classifier import JevClassifier
 
 
 def _gmail(config: AppConfig, credentials: object) -> GmailClient:

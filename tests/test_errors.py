@@ -1,6 +1,6 @@
 import pytest
 
-from jev_gmail_labeler import errors
+from gmail_joy import errors
 
 
 @pytest.mark.parametrize(

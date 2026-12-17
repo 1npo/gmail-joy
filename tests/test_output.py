@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from jev_gmail_labeler import output
-from jev_gmail_labeler.models import (
+from gmail_joy import output
+from gmail_joy.models import (
     ClassificationResult,
     DecisionReason,
     LabelDecision,
