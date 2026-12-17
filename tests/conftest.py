@@ -342,7 +342,7 @@ def app_config() -> AppConfig:
         pubsub_topic='projects/p/topics/t',
         pubsub_subscription='projects/p/subscriptions/s',
         max_body_chars=8000,
-        spacy_model='en_core_web_md',
+        spacy_model='en_core_web_lg',
         log_level='INFO',
         max_attempts=3,
         idle_resync_minutes=15,

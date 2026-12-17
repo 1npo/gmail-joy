@@ -56,7 +56,7 @@ def test_defaults():
     assert c.gmail_user == 'me'
     assert c.pubsub_topic is None
     assert c.max_body_chars == 8000
-    assert c.spacy_model == 'en_core_web_md'
+    assert c.spacy_model == 'en_core_web_lg'
     assert c.log_level == 'INFO'
     assert c.gmail_quota_units_per_minute == 5000
     assert c.config_file is None

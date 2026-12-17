@@ -10,7 +10,7 @@ class Anonymizer:
     """Presidio-based anonymizer. Heavy NLP models load on first use."""
 
     def __init__(
-        self, spacy_model: str = 'en_core_web_md', *, language: str = 'en'
+        self, spacy_model: str = 'en_core_web_lg', *, language: str = 'en'
     ) -> None:
         self._spacy_model = spacy_model
         self._language = language
