@@ -47,7 +47,7 @@ Two ways to run it:
 uv tool install git+https://github.com/1npo/gmail-joy.git
 ```
 
-This puts `gmail-joy` in `~/.local/bin`. About 33 MB of the download is the spaCy language model (spaCy is the language library that finds names in text).
+This puts `gmail-joy` in `~/.local/bin`. About 400 MB of the download is the spaCy language model (spaCy is the language library that finds names in text).
 
 Check it works:
 
@@ -55,15 +55,15 @@ Check it works:
 gmail-joy --version
 ```
 
-### Use the larger language model
+### Use the smaller language model
 
-The default model is `en_core_web_md`. The larger `en_core_web_lg` finds names more reliably, but takes about 400 MB of disk and starts more slowly. To use it:
+The default model is `en_core_web_lg`. The smaller `en_core_web_md` (about 33 MB) loads faster and uses less memory, but finds names less reliably. To use it:
 
 ```
-uv tool install --with "en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl" git+https://github.com/1npo/gmail-joy.git
+uv tool install --with "en-core-web-md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl" git+https://github.com/1npo/gmail-joy.git
 ```
 
-Then set `"spacy_model": "en_core_web_lg"` in your config file (see [Configure](#5-configure)).
+Then set `"spacy_model": "en_core_web_md"` in your config file (see [Configure](#5-configure)). The default model is still downloaded, so this does not save disk space.
 
 ## 4. Set up Google Cloud
 
@@ -388,7 +388,7 @@ A fuller example:
   "criteria_file": "criteria.json",
   "jev_model": "jev-latest",
   "max_body_chars": 8000,
-  "spacy_model": "en_core_web_md",
+  "spacy_model": "en_core_web_lg",
   "log_level": "INFO"
 }
 ```
@@ -424,7 +424,7 @@ chmod 600 ~/.config/gmail-joy/env
 | `pubsub_topic` | none | `projects/<project>/topics/<topic>`; needed by `listen` and `watch start` |
 | `pubsub_subscription` | none | `projects/<project>/subscriptions/<name>`; needed by `listen` |
 | `max_body_chars` | `8000` | Longest email body sent to Jev (100 to 60000). Longer bodies are cut first, then anonymized |
-| `spacy_model` | `en_core_web_md` | Language model used to find personal details |
+| `spacy_model` | `en_core_web_lg` | Language model used to find personal details |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR` |
 | `max_attempts` | `5` | Tries per email before the service gives up on it (1 or more) |
 | `idle_resync_minutes` | `15` | After this many quiet minutes the service checks Gmail directly, in case a notification was lost (1 or more) |
@@ -698,7 +698,7 @@ systemctl --user restart gmail-joy
 | Log says the TypeSafe API key was rejected (exit 3) | Wrong or revoked key. Check `TYPESAFE_API_KEY` or `typesafe_api_key_file` with `config show` |
 | Service stopped working after a month of idleness | The subscription was deleted. Recreate it with `--expiration-period=never` ([4.9](#49-create-the-subscription)) |
 | `Cannot read subscription ...` | Wrong `pubsub_subscription`, or the signed-in account lacks access to it |
-| `spaCy model 'en_core_web_md' is not installed` | Reinstall with `uv tool install --reinstall git+https://github.com/1npo/gmail-joy.git`. If you set `spacy_model` to another model, install it as shown in [section 3](#use-the-larger-language-model) |
+| `spaCy model 'en_core_web_lg' is not installed` | Reinstall with `uv tool install --reinstall git+https://github.com/1npo/gmail-joy.git`. If you set `spacy_model` to another model, install it as shown in [section 3](#use-the-smaller-language-model) |
 | Many `429` or rate-limit messages | Too many Gmail calls at once. Lower `gmail_quota_units_per_minute`; temporary errors are retried automatically |
 | A criteria error at start (exit 2) | Run `gmail-joy criteria validate` for the list of problems |
 

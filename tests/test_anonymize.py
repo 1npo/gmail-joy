@@ -81,7 +81,7 @@ def test_engines_cached(presidio):
 def test_missing_model_is_config_error(presidio):
     presidio.provider.create_engine.side_effect = OSError('[E050] not found')
     with pytest.raises(
-        ConfigError, match="spaCy model 'en_core_web_md' is not installed"
+        ConfigError, match="spaCy model 'en_core_web_lg' is not installed"
     ):
         Anonymizer().anonymize_text('x')
 

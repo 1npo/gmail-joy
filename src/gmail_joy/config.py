@@ -113,7 +113,7 @@ def _defaults() -> dict[str, Any]:
         'pubsub_topic': None,
         'pubsub_subscription': None,
         'max_body_chars': 8000,
-        'spacy_model': 'en_core_web_md',
+        'spacy_model': 'en_core_web_lg',
         'log_level': 'INFO',
         'max_attempts': 5,
         'idle_resync_minutes': 15,

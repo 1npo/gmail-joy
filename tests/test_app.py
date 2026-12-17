@@ -52,7 +52,7 @@ def test_build_pipeline(app_config, patched):
         model='jev-latest',
         timeout=10.0,
     )
-    patched['Anonymizer'].assert_called_once_with('en_core_web_md')
+    patched['Anonymizer'].assert_called_once_with('en_core_web_lg')
     patched['LabelManager'].assert_called_once_with(gmail)
     kwargs = patched['Pipeline'].call_args.kwargs
     assert kwargs['gmail'] is gmail
