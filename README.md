@@ -2,22 +2,6 @@
 
 Label your Gmail messages automatically, as they arrive, using [Jev](docs/ABOUT_JEV.md) (TypeSafe's fast text classifier).
 
-A dry run reports the label each email would get, based on your **criteria file**: the list of categories you write, each with a Gmail label. Excerpt of `gmail-joy label --count 1`, with example data:
-
-```text
-[
-  {
-    "sender": "Shop <orders@shop.example>",
-    "subject": "Your receipt",
-    "status": "would_label",
-    "classification": {"category": "receipt", "confidence": 0.97, ...},
-    "decision": {"reason": "matched", "label_name": "receipt", ...},
-    ...
-  }
-]
-Processed 1 emails: 0 labelled, 1 would label, 0 no label, 0 skipped, 0 errors
-```
-
 ## Content
 
 - [What it does](#what-it-does)
@@ -43,9 +27,8 @@ You can also label existing mail by hand, as a dry run first, and save the resul
 
 Gmail sends a notification to Google Pub/Sub (a message queue) whenever mail arrives. The `listen` command pulls those notifications, fetches each new email, anonymizes it, sends it to Jev, and applies the label.
 
-```mermaid
-flowchart LR
-  Mail[Gmail] --> PubSub[Pub/Sub] --> Listener[listener] --> Anon[anonymize] --> Jev --> Label[Gmail label]
+```
+Gmail -> Pub/Sub -> listener -> anonymize -> Jev -> Gmail label
 ```
 
 Your categories and labels live in a small JSON file that you write.
@@ -72,6 +55,24 @@ gmail-joy listen
 ```
 
 Run `gmail-joy <command> --help` for all options.
+
+### Example output
+
+A dry run reports the label each email would get, based on your **criteria file**: the list of categories you write, each with a Gmail label. Excerpt of `gmail-joy label --count 1`, with example data:
+
+```text
+[
+  {
+    "sender": "Shop <orders@shop.example>",
+    "subject": "Your receipt",
+    "status": "would_label",
+    "classification": {"category": "receipt", "confidence": 0.97, ...},
+    "decision": {"reason": "matched", "label_name": "receipt", ...},
+    ...
+  }
+]
+Processed 1 emails: 0 labelled, 1 would label, 0 no label, 0 skipped, 0 errors
+```
 
 ## Requirements
 
