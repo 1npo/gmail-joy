@@ -3,6 +3,8 @@ name = "gmail-joy"
 dynamic = ["version"]
 description = "Label Gmail messages in real time with Jev"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
     "beautifulsoup4>=4.15.0",

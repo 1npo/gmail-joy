@@ -2,6 +2,8 @@
 
 `gmail-joy` sorts your Gmail inbox into labels. It reads each new email, asks [Jev](ABOUT_JEV.md) (a fast text classifier from TypeSafe) which category fits best, and applies the matching Gmail label.
 
+This guide covers installing and using `gmail-joy`. To change the code, see the [developer guide](developer-guide.md).
+
 ## Contents
 
 1. [What it does](#1-what-it-does)
@@ -11,11 +13,14 @@
 5. [Configure](#5-configure)
 6. [Authorize Gmail](#6-authorize-gmail)
 7. [Write your email criteria](#7-write-your-email-criteria)
-8. [Run it manually](#8-run-it-manually)
-9. [Run it as a service](#9-run-it-as-a-service)
-10. [Maintenance](#10-maintenance)
-11. [Troubleshooting](#11-troubleshooting)
-12. [Uninstall](#12-uninstall)
+8. [Getting started](#8-getting-started)
+9. [Run it manually](#9-run-it-manually)
+10. [Usage by task](#10-usage-by-task)
+11. [Run it as a service](#11-run-it-as-a-service)
+12. [Maintenance](#12-maintenance)
+13. [Troubleshooting](#13-troubleshooting)
+14. [Limitations](#14-limitations)
+15. [Uninstall](#15-uninstall)
 
 ## 1. What it does
 
@@ -358,7 +363,7 @@ gmail-joy watch start
 gmail-joy listen --dry-run
 ```
 
-Send yourself an email from another account. Within a few seconds the foreground `listen` should report it. If it does not, see the first row of [Troubleshooting](#11-troubleshooting).
+Send yourself an email from another account. Within a few seconds the foreground `listen` should report it. If it does not, see the first row of [Troubleshooting](#13-troubleshooting).
 
 ## 5. Configure
 
@@ -395,6 +400,16 @@ A fuller example:
 
 Relative paths in the config file are relative to the config file's folder. Relative paths from environment variables, `--config-json` and flags are relative to the current directory. A leading `~` is expanded.
 
+### Secrets
+
+Keep these out of git and chat. `gmail-joy` never logs the token or the API key.
+
+| Secret | What it is for | Where it goes |
+|---|---|---|
+| OAuth client file | Identifies the tool to Google | `~/.config/gmail-joy/credentials.json` ([step 4.6](#46-create-the-oauth-client)) |
+| Google token | Access to your Gmail and Pub/Sub | `~/.config/gmail-joy/token.json`, written by `auth` |
+| TypeSafe API key | Access to Jev | A key file or `TYPESAFE_API_KEY` ([below](#the-typesafe-api-key)) |
+
 ### The TypeSafe API key
 
 The key is **not** a config setting, and is rejected if you put it in the config file. Provide it in one of two ways:
@@ -402,12 +417,23 @@ The key is **not** a config setting, and is rejected if you put it in the config
 - Set `typesafe_api_key_file` to a file that contains only the key, or
 - Set the `TYPESAFE_API_KEY` environment variable.
 
-For the systemd service, put it in an `env` file that only you can read:
+For commands you run by hand, a key file is the easiest way. Create a file that only you can read, then paste the key into it with your editor, so that it stays out of your shell history:
 
+```sh
+install -m 600 /dev/null ~/.config/gmail-joy/typesafe_api_key
+nano ~/.config/gmail-joy/typesafe_api_key
 ```
-echo 'TYPESAFE_API_KEY=your-key-here' > ~/.config/gmail-joy/env
-chmod 600 ~/.config/gmail-joy/env
+
+Then add `"typesafe_api_key_file": "typesafe_api_key"` to `config.json`.
+
+The systemd service also needs an `env` file at `~/.config/gmail-joy/env`, even if you use a key file: the unit does not start without it. Create it the same way:
+
+```sh
+install -m 600 /dev/null ~/.config/gmail-joy/env
+nano ~/.config/gmail-joy/env
 ```
+
+If you do not use a key file, put this line in it, with your key: `TYPESAFE_API_KEY=<your-key>`. Only the service reads `env`; commands you run by hand do not.
 
 ### Config reference
 
@@ -418,7 +444,7 @@ chmod 600 ~/.config/gmail-joy/env
 | `criteria_file` | `~/.config/gmail-joy/criteria.json` | Your categories and labels ([section 7](#7-write-your-email-criteria)) |
 | `state_db` | `~/.local/state/gmail-joy/state.sqlite3` | The service's memory (sync position, processed emails) |
 | `typesafe_api_key_file` | none | File holding the TypeSafe API key; if unset, `TYPESAFE_API_KEY` is used |
-| `jev_model` | `jev-latest` | Jev model name. `jev-latest` can change over time; see [Maintenance](#10-maintenance) |
+| `jev_model` | `jev-latest` | Jev model name. `jev-latest` can change over time; see [Maintenance](#12-maintenance) |
 | `jev_timeout_seconds` | `10.0` | Time limit for one Jev request (above 0) |
 | `gmail_user` | `me` | Gmail user ID; `me` means the authorized account |
 | `pubsub_topic` | none | `projects/<project>/topics/<topic>`; needed by `listen` and `watch start` |
@@ -484,7 +510,7 @@ gmail-joy criteria validate
 
 `validate` prints `OK: <n> categories` and one `<id> -> <label>` line per category, or lists every problem it finds (exit code 2). `criteria list` prints a JSON array with the `id`, Gmail `label` and `description` of each category. Add `--table` for a numbered table (`#`, `id`, `label`, `description`) instead.
 
-For a larger starting point, copy [`criteria.json`](criteria.json), a full set of 36 categories (orders, money, account security, jobs and more), then trim it to the categories you want:
+For a larger starting point, copy [`criteria.json`](criteria.json), a full set of categories (orders, money, account security, jobs and more), then trim it to the categories you want:
 
 ```
 cp docs/criteria.json ~/.config/gmail-joy/criteria.json
@@ -541,10 +567,42 @@ Label rules: each label is 1 to 200 characters, has no `//`, and does not start 
 
 - Write descriptions that tell categories apart. When two categories get confused, use an object with `what` and `not_for` keys, as `magic_link` does above.
 - The order of categories can nudge Jev's answers. Try reordering and compare.
-- Start with a dry run on 20 or so emails ([next section](#8-run-it-manually)) and adjust before applying.
+- Start with a dry run on 20 or so emails ([next section](#8-getting-started)) and adjust before applying.
 - If the service is running, restart it after editing: `systemctl --user restart gmail-joy`.
 
-## 8. Run it manually
+## 8. Getting started
+
+This first run changes nothing in your mailbox. It does send five emails to Jev (headers and anonymized body), which costs a fraction of a cent. Finish sections [3](#3-install) to [7](#7-write-your-email-criteria) first; Pub/Sub is not needed yet.
+
+1. **Check your settings.**
+
+   ```sh
+   gmail-joy config show
+   ```
+
+   The output is JSON. `typesafe_api_key` should be `"set"`.
+
+2. **Check your criteria.**
+
+   ```sh
+   gmail-joy criteria validate
+   ```
+
+   The first line is `OK: <n> categories`.
+
+3. **Do a dry run on five emails.**
+
+   ```sh
+   gmail-joy label --count 5
+   ```
+
+   You see one JSON object per email, then a summary such as `Processed 5 emails: 0 labelled, 4 would label, 1 no label, 0 skipped, 0 errors`.
+
+4. **Adjust and repeat.** If an email gets the wrong label, edit the descriptions in your criteria file and run step 3 again.
+
+When the results look right, continue with [Usage by task](#10-usage-by-task).
+
+## 9. Run it manually
 
 `label` processes emails you pick. By default it is a **dry run**: it classifies and reports, but changes nothing in Gmail and creates no labels.
 
@@ -617,7 +675,82 @@ CSV columns: `processed_at`, `message_id`, `thread_id`, `date`, `sender`, `subje
 
 Jev charges about $0.042 per million input tokens, and output is free. A typical email is a few hundred to a couple of thousand tokens, so one email costs a fraction of a cent. The `cost_usd` field shows the exact figure for each email.
 
-## 9. Run it as a service
+### All commands
+
+Run `gmail-joy <command> --help` for the options of each.
+
+| Command | What it does | Needs |
+|---|---|---|
+| `auth` | Authorizes Gmail and Pub/Sub, and saves a token | OAuth client file |
+| `label` | Classifies chosen emails; labels them with `--apply` | Token, criteria, API key |
+| `listen` | Labels new mail as it arrives | Token, criteria, API key, topic, subscription |
+| `watch start` | Starts or renews Gmail notifications | Token, topic |
+| `watch status` | Shows the sync position and watch expiry | Nothing |
+| `watch stop` | Stops Gmail notifications | Token |
+| `criteria validate` | Checks the criteria file | Criteria |
+| `criteria list` | Lists the categories | Criteria |
+| `criteria example` | Prints a starter criteria file | Nothing |
+| `config show` | Prints the resolved settings | Nothing |
+
+## 10. Usage by task
+
+- [Test safely](#test-safely)
+- [Label mail from one search and keep a report](#label-mail-from-one-search-and-keep-a-report)
+- [Label your whole inbox](#label-your-whole-inbox)
+- [Reclassify after editing your criteria](#reclassify-after-editing-your-criteria)
+
+### Test safely
+
+| Command | Dry run | What still happens |
+|---|---|---|
+| `label` | The default; omit `--apply` | Emails are sent to Jev |
+| `listen` | `--dry-run` | Emails are sent to Jev, the watch is renewed and the sync position advances, so these emails are not labelled later |
+| `scripts/label-inbox.sh` | `--dry-run` | One batch of each kind is sent to Jev |
+
+### Label mail from one search and keep a report
+
+1. Do a dry run and open the report:
+
+   ```sh
+   gmail-joy label --query "from:shop.example newer_than:7d" --output report.csv
+   ```
+
+2. If the labels look right, apply them:
+
+   ```sh
+   gmail-joy label --query "from:shop.example newer_than:7d" --apply --output report.csv
+   ```
+
+The second run asks Jev again and overwrites `report.csv`. A search returns at most 100 emails unless you add `--count` (up to 1000). The report holds senders and subjects, so treat it as private.
+
+### Label your whole inbox
+
+The script `scripts/label-inbox.sh` runs `label` in batches until no unlabelled email is left. It is not installed with the tool. It needs Bash and [jq](https://jqlang.org/). Download it, do a dry run, then run it for real:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/1npo/gmail-joy/main/scripts/label-inbox.sh
+bash label-inbox.sh --dry-run
+bash label-inbox.sh
+```
+
+- It first reclassifies emails that carry your `uncertain_label` or `no_match_label`, then works through the unlabelled ones.
+- `--batch N` sets the emails per pass (1 to 1000, default 500). `--criteria-file PATH` picks another criteria file.
+- You can stop it and start it again: labelled emails are not classified twice.
+- It stops with `Stopping: pass labelled nothing` when the remaining emails fail or get no label. Set `no_match_label` and `uncertain_label` to avoid the second cause. Categories with `"label": null` also leave emails unlabelled.
+
+### Reclassify after editing your criteria
+
+1. Check the file: `gmail-joy criteria validate`.
+2. Preview the new result on emails you care about:
+
+   ```sh
+   gmail-joy label --query "label:receipt" --force
+   ```
+
+3. Add `--apply` to change the labels. An email that gets a new label loses its other labels from your criteria file. An email that now gets no label keeps its old ones.
+4. If the service is running, restart it: `systemctl --user restart gmail-joy`.
+
+## 11. Run it as a service
 
 `listen` keeps running, waits for Gmail notifications and labels each new inbox email. Only mail arriving in the **inbox** is processed.
 
@@ -680,14 +813,14 @@ uv tool upgrade gmail-joy
 systemctl --user restart gmail-joy
 ```
 
-## 10. Maintenance
+## 12. Maintenance
 
 - **Re-authorize.** Delete `token.json` and run `gmail-joy auth`. Then restart the service.
 - **Rotate the TypeSafe API key.** Edit `~/.config/gmail-joy/env` (or the key file) and restart the service.
 - **Reset state.** Stop the service, delete the state database, run `gmail-joy watch start`, and start the service again. It will begin from the present and not reprocess old mail.
 - **Pin the Jev model.** `jev-latest` can change without notice. Once you are happy with your `min_confidence`, set `jev_model` to a specific version such as `jev-1.13.0` (the `model` field in `label` output shows the version in use).
 
-## 11. Troubleshooting
+## 13. Troubleshooting
 
 | Problem | Likely cause and fix |
 |---|---|
@@ -695,14 +828,31 @@ systemctl --user restart gmail-joy
 | `invalid_grant` about once a week | The OAuth app is still in Testing status, so the token expires after 7 days. Publish it ([4.10](#410-publish-the-app)), delete the token and run `auth` |
 | Log says `Authorization failed ... Run gmail-joy auth` (exit 3) | Token missing, revoked, or missing the `pubsub` scope. Delete `token.json` and run `auth` again |
 | Log says `Authorization failed temporarily ... Will retry` (exit 5) | The token could not be refreshed because Google was unreachable (no network or DNS). The service restarts by itself; re-authorizing will not help |
-| Log says the TypeSafe API key was rejected (exit 3) | Wrong or revoked key. Check `TYPESAFE_API_KEY` or `typesafe_api_key_file` with `config show` |
+| `TypeSafe API key was rejected` (exit 3) | Wrong or revoked key. Check `TYPESAFE_API_KEY` or `typesafe_api_key_file` with `config show` |
 | Service stopped working after a month of idleness | The subscription was deleted. Recreate it with `--expiration-period=never` ([4.9](#49-create-the-subscription)) |
 | `Cannot read subscription ...` | Wrong `pubsub_subscription`, or the signed-in account lacks access to it |
 | `spaCy model 'en_core_web_lg' is not installed` | Reinstall with `uv tool install --reinstall git+https://github.com/1npo/gmail-joy.git`. If you set `spacy_model` to another model, install it as shown in [section 3](#use-the-smaller-language-model) |
 | Many `429` or rate-limit messages | Too many Gmail calls at once. Lower `gmail_quota_units_per_minute`; temporary errors are retried automatically |
 | A criteria error at start (exit 2) | Run `gmail-joy criteria validate` for the list of problems |
+| `No token at <path>` | You have not authorized yet, or `token_file` points elsewhere. Run `gmail-joy auth` |
+| `Set TYPESAFE_API_KEY or typesafe_api_key_file` | No API key was found. The service's `env` file is not read by commands you run by hand ([section 5](#the-typesafe-api-key)) |
+| `OAuth client file not found: <path>` | Save the Desktop client JSON at that path ([4.6](#46-create-the-oauth-client)) |
 
-## 12. Uninstall
+For more detail, add `--log-level DEBUG` to a command, or set `"log_level": "DEBUG"` in the config file and restart the service. Debug logs include email subjects.
+
+## 14. Limitations
+
+- **Inbox only.** The service labels mail that arrives in the inbox.
+- **Headers are not anonymized.** Only the body is. See [What it does](#1-what-it-does).
+- **English only.** Personal details are detected with English language models, so detection in other languages is unreliable.
+- **Attachments are not read.**
+- **Long emails are cut** at `max_body_chars` before classification.
+- **One mailbox** per configuration.
+- **A dry-run listener skips mail for good.** `listen --dry-run` advances the sync position, so the service does not label those emails later. Use `label` for them.
+- **Long outages can miss mail.** When Gmail no longer has the history, the service processes at most `catchup_max_messages` recent emails.
+- **Labels are cached.** If you delete a label while the service runs, restart the service.
+
+## 15. Uninstall
 
 ```
 gmail-joy watch stop
